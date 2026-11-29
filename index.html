@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarushi Gauri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, credible, analyst-grade; a finance student's research note.
+   IDEA: a bank bulletin / equity research one-pager: title, key stats, then the work.
+   PICTURE: the work itself; no illustration.
+   COLOUR and TYPE: white ground, ink #14161a, deep teal #0b5d63; Libre Caslon Text + Inter.
+   LAYOUT: light hero with picture, ruled stat strip, ruled sections, teal contact band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--soft:light-dark(#eef5f4,#111d20);--panel:light-dark(#ffffff,#132226);
+--ink:light-dark(#14161a,#e9efee);--mute:light-dark(#4d5559,#a2b2b1);--rule:light-dark(#dfe5e4,#22363a);
+--teal:light-dark(#0b5d63,#5fc3b8);--tealbg:#0b5d63;--tealsoft:light-dark(#dcecea,#173a3c);--tealink:light-dark(#0a4a4f,#a6e3dc);
+--b1:light-dark(#8cc7c0,#2f8f88);--b2:light-dark(#0b5d63,#5fc3b8);--b0:light-dark(#e7ecec,#1d2d30);--b0s:light-dark(#9aa6a6,#4d6366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 19px "Libre Caslon Text",serif;text-decoration:none;margin-right:auto}
+.brand b{color:var(--teal)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--mute)}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid transparent}
+.btn.pri{background:var(--tealbg);color:#fff}
+.btn.pri:hover{background:#08474c}
+.btn.ghost{border-color:var(--rule);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--teal)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+.hero{background:var(--soft);border-bottom:1px solid var(--rule)}
+.hero .wrap{max-width:1240px}
+.hero .inner{max-width:860px;padding-block:clamp(16px,3vw,40px)}
+.eyebrow{font-weight:600;color:var(--teal);margin:0 0 14px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.06}
+.hero p.lede{font-size:18px;max-width:58ch;color:var(--mute);margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.stats{border-bottom:1px solid var(--rule)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 max(5vw,16px);margin-block:0}
+.stat{padding:22px 20px 22px 0;border-right:1px solid var(--rule);margin-right:20px}
+.stat:last-child{border-right:0;margin-right:0}
+.stat dt{font-size:13px;color:var(--mute);font-weight:500}
+.stat dd{margin:4px 0 0;font:600 18px/1.3 Inter,sans-serif}
+.stat dd em{font-style:normal;color:var(--teal)}
+
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.sec-head p{margin:0;color:var(--mute);max-width:46ch}
+.kicker{font-size:14px;font-weight:600;color:var(--teal);margin:0 0 6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mute);font-weight:500}
+.meta .type{color:var(--teal);font-weight:600}
+.card h3{font-size:22px;line-height:1.25}
+.card.feature h3{font-size:28px}
+.card p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tealsoft);color:var(--tealink);font-weight:500;white-space:nowrap}
+.method{background:var(--soft);border-radius:12px;padding:18px;border:1px solid var(--rule)}
+.method h4{margin:0 0 10px;font:600 15px Inter,sans-serif}
+.method ol{margin:0;padding-left:20px}
+.method li{margin:6px 0}
+
+.ff{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:20px 20px 16px}
+.ff h4{margin:0 0 14px;font:600 15px Inter,sans-serif}
+.ffrow{margin-bottom:16px}
+.ffl{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ffl span{font:700 18px Inter,sans-serif;color:var(--teal);white-space:nowrap}
+.ffsub{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.trk{position:relative;height:22px;border-radius:6px;background:var(--panel);border:1px solid var(--rule)}
+.rng{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--b1)}
+.pt{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--b2)}
+.px{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mute);margin-top:2px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.ffkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.kpx{display:inline-block;width:0;height:14px;border-left:2px dashed var(--ink)}
+.kpt{display:inline-block;width:4px;height:14px;border-radius:2px;background:var(--b2);margin-left:10px}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule)}
+.mstats div{padding:12px 10px 12px 0;display:flex;flex-direction:column;gap:2px}
+.mstats div+div{border-left:1px solid var(--rule);padding-left:12px}
+.mstats span{font-size:13px;color:var(--mute)}
+.mstats strong{font:700 22px Inter,sans-serif;color:var(--teal);white-space:nowrap}
+.mstats em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:-4px 0 14px}
+.rkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k-es,.b-es{background:light-dark(#5f6b6c,#8a9a9b)}.k-var,.b-var{background:light-dark(#b9c4c4,#4a5f62)}.k-mu,.b-mu{background:var(--b1)}
+.b-es,.b-var,.b-mu{position:absolute;top:3px;bottom:3px}
+.b-es{border-radius:4px 0 0 4px}.b-mu{border-radius:0 4px 4px 0}
+.b-var{border-radius:4px 0 0 4px}
+.zero{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+@media(max-width:600px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}.mstats div:nth-child(3){border-left:0;padding-left:0}.mstats div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}
+.filters button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--tealbg);color:#fff;border-color:var(--tealbg)}
+.filters button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.row h3{font-size:19px;line-height:1.3}
+.row .when{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
+.row p{grid-column:1/-1;margin:0;color:var(--mute)}
+.row ul.pts{grid-column:1/-1;margin:2px 0 0;padding-left:18px;color:var(--mute)}
+.row ul.pts li{margin:3px 0}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row .when{text-align:left}}
+.code{font:600 15px Inter,sans-serif;color:var(--teal);margin-right:8px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skills div{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
+.skills h3{font-size:19px;margin-bottom:10px}
+.skills ul{margin:0;padding-left:18px}
+.skills li{margin:5px 0}
+
+.contact{background:var(--tealbg);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact .eyebrow{color:#a6e3dc}
+.contact h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+.contact p{color:#d3ebe8;max-width:52ch}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff2e;flex-wrap:wrap}
+.clist span{color:#a6e3dc}
+.clist a{font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+footer{background:#14161a;color:#9aa6a6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(5vw,16px)}
+
+@media(max-width:900px){
+ .card.feature,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat:nth-child(2){border-right:0;margin-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+ .skills{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ nav .links{display:none}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .stats .wrap{grid-template-columns:minmax(0,1fr)}
+ .stat{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding:16px 0}
+ .stat:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Aarushi Gauri<b>.</b></a>
+    <div class="links">
+      <a href="#work">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="#contact">Get in touch →</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="inner">
+      <p class="eyebrow">Finance student · Calgary</p>
+      <h1>Aarushi Gauri, finance student building models that turn cash flows into decisions.</h1>
+      <p class="lede">I'm a Bachelor of Commerce student majoring in Finance with a minor in Economics at the Haskayne School of Business, University of Calgary. I've appraised small-business loans at a venture capital fund in New Delhi, valued Enbridge stock, and built DCF, DDM and Monte Carlo models. I'm working toward a career in FP&amp;A and M&amp;A.</p>
+      <div class="cta">
+        <a class="btn pri" href="#work">See projects</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/aarushigauri">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="At a glance" class="stats">
+  <dl class="wrap">
+    <div class="stat"><dt>Based</dt><dd>Calgary, AB</dd></div>
+    <div class="stat"><dt>Studying</dt><dd>B.Comm Finance @ Haskayne</dd></div>
+    <div class="stat"><dt>GPA</dt><dd>3.66 / 4.0</dd></div>
+    <div class="stat"><dt>Focus</dt><dd><em>FP&amp;A · M&amp;A · Valuation</em></dd></div>
+  </dl>
+</section>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Projects &amp; valuations</h2></div>
+      <p>Valuations, financial models, case analyses and pitches from my coursework.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="val" aria-pressed="false">Valuation &amp; modelling</button>
+      <button type="button" data-f="case" aria-pressed="false">Case &amp; strategy</button>
+      <button type="button" data-f="mkt" aria-pressed="false">Markets &amp; fintech</button>
+    </div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="education" style="background:var(--soft);border-block:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Education</p><h2>Studying &amp; coursework</h2></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="row">
+          <h3>Bachelor of Commerce, Finance</h3><span class="when">Expected June 2027</span>
+          <p>Haskayne School of Business, University of Calgary · Minor in Economics · GPA 3.66 / 4.0</p>
+        </div>
+        <div class="row">
+          <h3>FMI Foundations in Financial Modeling</h3><span class="when">Mar 2025</span>
+          <p>Financial Modeling Institute (FMI) · Credential ID 137016719</p>
+        </div>
+      </div>
+      <div id="courses"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Experience</p><h2>Work &amp; leadership</h2></div>
+    </div>
+    <div class="cols" id="exp"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Toolkit</p><h2>What I work with</h2></div>
+    </div>
+    <div class="skills">
+      <div><h3>Financial analysis &amp; valuation</h3><ul><li>DCF and dividend discount models</li><li>Capital budgeting: NPV, IRR</li><li>Loan appraisal and due diligence</li><li>Ratio, working capital and break-even analysis</li></ul></div>
+      <div><h3>Modelling &amp; risk</h3><ul><li>Advanced Excel: modelling, forecasting, regression</li><li>FMI Foundations in Financial Modeling certified</li><li>AI-assisted financial modelling</li><li>Monte Carlo, scenario and sensitivity analysis</li><li>Value at Risk and Expected Shortfall</li></ul></div>
+      <div><h3>Communication</h3><ul><li>Appraisal reports and recommendations</li><li>Financial reports and funding proposals</li><li>PowerPoint presentations</li><li>Interests: FP&amp;A, M&amp;A, fintech</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Let's connect.</h2>
+      <p>I'm always happy to talk about finance, valuation or a project I've worked on. Reach me by email or on LinkedIn.</p>
+    </div>
+    <ul class="clist">
+      <li><span>Email</span><a href="mailto:aarushi.gauri@ucalgary.ca">aarushi.gauri@ucalgary.ca</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/aarushigauri">linkedin.com/in/aarushigauri</a></li>
+      <li><span>Location</span><strong>Calgary, AB</strong></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Aarushi Gauri · Calgary, AB</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const P=[
+ {f:"val",feature:true,year:"2026",type:"Equity valuation",title:"Enbridge (TSX: ENB): three-way valuation",
+  desc:"Valued Enbridge in Corporate Finance (FNCE 451) three ways: a five-year DCF on unlevered free cash flow, a dividend discount model, and P/E multiples against midstream peers TC Energy, Pembina, Kinder Morgan and Williams. The DDM and P/E methods put value above the $65.68 year-end share price, while the DCF comes in lower and swings widely with the terminal growth rate.",
+  method:["Pulled three years of financials from SEDAR filings and market data from Yahoo Finance","Estimated cost of equity with CAPM (risk-free 3.25%, beta 0.81) at 8.26%, and a WACC of 6.37%","Projected revenue, EBIT, D&A, capex and working capital for 2026 to 2030","Built sensitivity tables for WACC × terminal growth and cost of equity × dividend growth","Checked dividend sustainability: a 66% payout of distributable cash flow"],
+  field:{price:65.68,min:30,max:90,rows:[
+   ["DCF","WACC 6.37%, terminal growth 2.5–3.5%",34.83,60.26,45.66],
+   ["Dividend discount model","Cost of equity 8.26%, growth 2.5–3.5%",67.14,82.05,75.03],
+   ["P/E multiples","Forward, trailing and peer P/E",64.92,78.05,71.49]]},
+  tags:["FNCE 451","DCF","DDM","Comparables","WACC","Sensitivity analysis","Excel"]},
+ {f:"val",feature:true,year:"2026",type:"Simulation & risk",title:"NVIDIA (NVDA): Monte Carlo risk analysis",
+  desc:"In Security Analysis and Investment (FNCE 443), I asked whether NVIDIA, at about $173 a share, still looks like a buy once uncertainty is built in. Instead of one forecast, I simulated 1,000 possible one-year price paths and measured how bad the downside could get. In the baseline model the stock gains 38% on average, but there is a 5% chance of losing 45% or more.",
+  method:["Estimated drift (32.7%) and volatility (49.5%) from historical daily NVDA log returns","Simulated 1,000 price paths over 252 trading days with geometric Brownian motion","Built bear, base and bull scenarios from 1,004 rolling one-year windows and weighted them by probability","Compared the results with plain, block and scenario bootstrapping of actual historical returns","Measured 5% Value at Risk and Expected Shortfall for every method","Also built DCF and dividend discount models, using generative AI to refine them"],
+  stats:[["Mean return","+38.3%","→ $239.16"],["5% VaR","−45.5%","floor $94.31"],["Expected Shortfall","−54.7%","avg of worst 5%"],["Chance of profit","66.7%","of 1,000 paths"]],
+  risk:[["GBM baseline",38.28,-45.47,-54.68],["Scenario Monte Carlo",83.11,-51.08,-60.82],["Plain bootstrap",92.2,-29.2,-39.4],["Block bootstrap",90.5,-32.5,-43.4],["Scenario bootstrap",114.4,-57.8,-69.0]],
+  tags:["FNCE 443","Monte Carlo","GBM","Bootstrapping","VaR / ES","Scenario analysis"]},
+ {f:"val",year:"2026",type:"Capital budgeting",title:"Bedrock Beds: after-tax project evaluation",
+  desc:"An Excel model deciding whether Bedrock Beds should take on a capital project, built from after-tax incremental cash flows and discounted to a net present value.",
+  tags:["FNCE 447","Excel","NPV / IRR","After-tax cash flows"]},
+ {f:"val",year:"2026",type:"Capital budgeting",title:"Capital budgeting case series",
+  desc:"A run of Excel-based investment cases, each asking whether a project creates value: forecasting cash flows, choosing a discount rate and making an accept or reject call.",
+  tags:["FNCE 447","Excel","Cash flow forecasting"]},
+ {f:"case",year:"2026",type:"Case analysis",title:"Sporting goods retail case",
+  desc:"Analysed a sporting goods retail business, looking at its performance and options, and built a PowerPoint presentation with my recommendation.",
+  tags:["Retail","Financial analysis","PowerPoint","Presentation"]},
+ {f:"mkt",year:"2026",type:"Fintech pitch",title:"FirstBite: ICO proposal",
+  desc:"Designed and pitched an initial coin offering for FirstBite, a platform for verified blind taste tests that helps independent restaurants prove their quality.",
+  tags:["FNCE 481 Fintech","Token design","Pitch deck"]},
+ {f:"mkt",year:"2026",type:"Group project",title:"Trading simulation portfolio",
+  desc:"Ran a simulated portfolio on Wall Street Survivor with two teammates and presented our strategy, trades and results to the class.",
+  tags:["FNCE 481 Fintech","Equities","Portfolio strategy"]},
+ {f:"case",year:"2026",type:"Strategy",title:"Strategic management cases",
+  desc:"Case analyses on competitive strategy, industry structure and firm positioning, turning a messy business situation into a clear recommendation.",
+  tags:["SGMA 591","Case analysis","Strategy"]}
+];
+const C=[
+ ["FNCE 451","Corporate Finance","Equity valuation, including a stock valuation of Enbridge."],
+ ["FNCE 443","Security Analysis and Investment","Monte Carlo simulation, bootstrapping, VaR and Expected Shortfall, DCF and DDM valuation."],
+ ["FNCE 447","Capital Budgeting","Project evaluation with NPV, IRR and after-tax cash flows in Excel."],
+ ["FNCE 481","Fintech","Trading simulation and an ICO venture proposal."],
+ ["","Financial Management","Core corporate financial decision-making."],
+ ["","Financial Accounting","Preparing and analysing financial statements."],
+ ["","Corporate Governance","How boards, shareholders and managers oversee companies."],
+ ["ECON 395","Econometrics","Regression analysis and statistical methods for economic data."],
+ ["ECON 328","Petroleum Economics","Economics of oil and gas markets and project value."],
+ ["SGMA 591","Strategic Management","Case-based analysis of competitive strategy."]
+];
+const E=[
+ ["Intern, Loan Appraisal Department","IFCI Venture Capital Funds Ltd · New Delhi, India","Jun 2025 – Jul 2025",
+  ["Conducted due diligence on MSME loan proposals under government schemes, checking eligibility and operational feasibility","Performed ratio analysis, working capital assessment, break-even analysis and financial modelling to support lending recommendations","Prepared structured appraisal reports that turned financial data into clear recommendations for internal stakeholders"]],
+ ["Customer Sales Representative & Cashier","Mark's Warehouse · Calgary, AB","Dec 2023 – Present",
+  ["Increased store sales through targeted upselling, cross-selling and promotion of store credit programs","Work with team members on daily store operations and promotions in a fast-paced retail environment"]],
+ ["VP Finance, Ecology Club","Students' Union, University of Calgary","Sep 2025 – Present",
+  ["Manage budgeting, expense tracking and financial planning for club initiatives","Prepare financial reports and funding proposals for events, sponsorships and long-term growth"]],
+ ["Teaching Assistant, OBHR 317","Haskayne School of Business","Jan 2026 – Present",
+  ["Evaluate case-based assignments with standardized rubrics for consistent, accurate grading","Give structured feedback that strengthens students' problem-solving and written analysis"]],
+ ["Tutor","Independent","",["Tutor students one-on-one in their courses"]],
+ ["Volunteer","UCalgary Students' Union Information and Lost & Found Centre","",["Help students and visitors find information and recover lost items"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tags=t=>`<div class="tags">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+const grid=document.getElementById("projects");
+const usd=v=>"$"+v.toFixed(2);
+const field=f=>{const x=v=>((v-f.min)/(f.max-f.min)*100).toFixed(2)+"%";
+ const ticks=[];for(let t=f.min;t<=f.max;t+=15)ticks.push(t);
+ return `<div class="ff"><h4>Value per share by method</h4>${f.rows.map(r=>`<div class="ffrow"><div class="ffl"><strong>${esc(r[0])}</strong><span>${usd(r[4])}</span></div><div class="ffsub">${esc(r[1])} · ${usd(r[2])}–${usd(r[3])}</div><div class="trk"><span class="rng" style="left:${x(r[2])};width:calc(${x(r[3])} - ${x(r[2])})"></span><span class="pt" style="left:${x(r[4])}"></span><span class="px" style="left:${x(f.price)}"></span></div></div>`).join("")}<div class="axis">${ticks.map(t=>`<span style="left:${x(t)}">$${t}</span>`).join("")}</div><p class="ffkey"><span class="kpx"></span>Share price ${usd(f.price)} (Dec 31, 2025)<span class="kpt"></span>Base case</p></div>`};
+const pct=v=>(v>0?"+":"−")+Math.abs(v).toFixed(1)+"%";
+const risk=p=>{const lo=-75,hi=120,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%",z=x(0);
+ return `<div class="ff"><h4>One-year outcome by simulation method</h4><div class="rkey"><span><i class="k-es"></i>Expected Shortfall</span><span><i class="k-var"></i>5% VaR</span><span><i class="k-mu"></i>Mean return</span></div>${p.risk.map(r=>`<div class="ffrow"><div class="ffl"><strong>${esc(r[0])}</strong></div><div class="ffsub">Mean ${pct(r[1])} · VaR ${pct(r[2])} · ES ${pct(r[3])}</div><div class="trk"><span class="b-es" style="left:${x(r[3])};width:calc(${z} - ${x(r[3])})"></span><span class="b-var" style="left:${x(r[2])};width:calc(${z} - ${x(r[2])})"></span><span class="b-mu" style="left:${z};width:calc(${x(r[1])} - ${z})"></span><span class="zero" style="left:${z}"></span></div></div>`).join("")}<div class="axis">${[-50,0,50,100].map(t=>`<span style="left:${x(t)}">${t>0?"+":""}${t}%</span>`).join("")}</div><p class="ffkey">1,000 simulated paths per method over 252 trading days. Bootstrapping keeps the fat tails in NVDA's real return history.</p></div>`};
+const statrow=p=>p.stats?`<div class="mstats">${p.stats.map(s=>`<div><span>${esc(s[0])}</span><strong>${esc(s[1])}</strong><em>${esc(s[2])}</em></div>`).join("")}</div>`:"";
+const card=p=>p.feature?
+ `<article class="card feature"><div style="display:flex;flex-direction:column;gap:12px"><div class="meta"><span class="type">${esc(p.type)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${statrow(p)}${p.field||p.risk?`<div class="method"><h4>How it was built</h4><ol>${p.method.map(m=>`<li>${esc(m)}</li>`).join("")}</ol></div>`:""}${tags(p.tags)}</div>${p.field?field(p.field):p.risk?risk(p):`<div class="method"><h4>How I approached it</h4><ol>${p.method.map(m=>`<li>${esc(m)}</li>`).join("")}</ol></div>`}</article>`:
+ `<article class="card"><div class="meta"><span class="type">${esc(p.type)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${tags(p.tags)}</article>`;
+const render=f=>{grid.innerHTML=P.filter(p=>f==="all"||p.f===f).map(card).join("")};
+render("all");
+const btns=document.querySelectorAll(".filters button");
+btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.f)}));
+document.getElementById("courses").innerHTML=C.map(c=>`<div class="row"><h3>${c[0]?`<span class="code">${esc(c[0])}</span>`:""}${esc(c[1])}</h3><span class="when"></span><p>${esc(c[2])}</p></div>`).join("");
+document.getElementById("exp").innerHTML=[E.slice(0,2),E.slice(2)].map(g=>`<div>${g.map(e=>`<div class="row"><h3>${esc(e[0])}</h3><span class="when">${esc(e[2])}</span><p><strong style="color:var(--ink)">${esc(e[1])}</strong></p><ul class="pts">${e[3].map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>`).join("");
+}
+</script>
+</body>
+</html>
